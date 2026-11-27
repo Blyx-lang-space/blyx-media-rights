@@ -1,0 +1,35 @@
+use std::cli;
+use vendor::media_rights::media_rights;
+
+fn main() {
+    let mut state = media_rights_start();
+    state = media_rights_step(state, "license", 50.0);
+    println!(media_rights_command(state));
+    state = media_rights_step(state, "publish", 50.0);
+    println!(media_rights_command(state));
+    state = media_rights_step(state, "publish", 49.0);
+    println!(media_rights_command(state));
+    state = media_rights_step(state, "clock", 50.0);
+    println!(media_rights_command(state));
+    state = media_rights_step(state, "license", 60.0);
+    println!(media_rights_command(state));
+    println!(len(media_rights_step([], "bad", 0.0)));
+    println!(media_rights_command(media_rights_step(media_rights_start(), "unrecognized", 0.0)));
+    println!(len(media_rights_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "license");
+    events = args_push(events, "publish");
+    events = args_push(events, "clock");
+    events = args_push(events, "license");
+    println!(media_rights_command(media_rights_replay(events, [50, 49, 50, 60])));
+    let branch_0 = media_rights_step([0, 0, 0], "license", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && media_rights_command(branch_0) == "record_expiry");
+    let branch_1 = media_rights_step([1, 1, 0], "publish", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && media_rights_command(branch_1) == "expose_asset");
+    let branch_2 = media_rights_step([2, 0, 0], "clock", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && media_rights_command(branch_2) == "withdraw_asset");
+    let branch_3 = media_rights_step([2, 0, 0], "extend", 1.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && media_rights_command(branch_3) == "extend_license");
+    let branch_4 = media_rights_step([3, 0, 0], "license", 1.0);
+    println!(at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && media_rights_command(branch_4) == "record_expiry");
+}

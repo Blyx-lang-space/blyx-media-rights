@@ -1,0 +1,27 @@
+{
+  "media_rights_start": {
+    "prefix": "media_rights_start",
+    "body": "media_rights_start()",
+    "description": "Media Rights \u00b7 Track the expiry of a licensed asset and direct the host to withdraw an expired public copy."
+  },
+  "media_rights_step": {
+    "prefix": "media_rights_step",
+    "body": "media_rights_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Media Rights \u00b7 Track the expiry of a licensed asset and direct the host to withdraw an expired public copy."
+  },
+  "media_rights_command": {
+    "prefix": "media_rights_command",
+    "body": "media_rights_command(${1:snapshot})",
+    "description": "Media Rights \u00b7 Track the expiry of a licensed asset and direct the host to withdraw an expired public copy."
+  },
+  "media_rights_replay": {
+    "prefix": "media_rights_replay",
+    "body": "media_rights_replay(${1:events}, ${2:values})",
+    "description": "Media Rights \u00b7 Track the expiry of a licensed asset and direct the host to withdraw an expired public copy."
+  },
+  "Import media_rights": {
+    "prefix": "use_media_rights",
+    "body": "use vendor::media_rights::media_rights;",
+    "description": "Import the installed Media Rights module"
+  }
+}
