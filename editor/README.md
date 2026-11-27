@@ -1,10 +1,12 @@
 # Media Rights
 
-![Package logo](https://github.com/Rahulchaube1/blyx-media-rights/raw/v0.1.1/editor/icon.png)
+![Magnificent frigatebird male](https://github.com/Rahulchaube1/blyx-media-rights/raw/v0.1.2/editor/icon.png)
 
 Track the expiry of a licensed asset and direct the host to withdraw an expired public copy.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: Magnificent frigatebird male.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo media_rights@0.1.1
+nest demo media_rights@0.1.2
 blyxc native-run media_rights-demo/main.blyx
 ```
 
-Install with `nest add media_rights@0.1.1` and import `vendor::media_rights::media_rights`.
+Install with `nest add media_rights@0.1.2` and import `vendor::media_rights::media_rights`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

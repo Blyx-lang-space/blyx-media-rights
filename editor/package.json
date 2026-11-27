@@ -2,7 +2,7 @@
   "name": "blyx-media-rights",
   "displayName": "Media Rights for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track the expiry of a licensed asset and direct the host to withdraw an expired public copy.",
   "license": "MIT",
   "engines": {
