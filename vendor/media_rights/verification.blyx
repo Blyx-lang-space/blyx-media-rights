@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use media_rights;
+
+pub fn media_rights_verify_install() -> i64 {
+    let mut state = media_rights_start();
+    state = media_rights_step(state, "license", 50.0);
+    if (media_rights_command(state)) != "record_expiry" { return 1; }
+    state = media_rights_step(state, "publish", 50.0);
+    if (media_rights_command(state)) != "reject" { return 2; }
+    state = media_rights_step(state, "publish", 49.0);
+    if (media_rights_command(state)) != "expose_asset" { return 3; }
+    state = media_rights_step(state, "clock", 50.0);
+    if (media_rights_command(state)) != "withdraw_asset" { return 4; }
+    state = media_rights_step(state, "license", 60.0);
+    if (media_rights_command(state)) != "record_expiry" { return 5; }
+    if (len(media_rights_step([], "bad", 0.0))) != 0 { return 6; }
+    if (media_rights_command(media_rights_step(media_rights_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(media_rights_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "license");
+    events = args_push(events, "publish");
+    events = args_push(events, "clock");
+    events = args_push(events, "license");
+    if (media_rights_command(media_rights_replay(events, [50, 49, 50, 60]))) != "record_expiry" { return 9; }
+    let branch_0 = media_rights_step([0, 0, 0], "license", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && media_rights_command(branch_0) == "record_expiry") != true { return 10; }
+    let branch_1 = media_rights_step([1, 1, 0], "publish", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && media_rights_command(branch_1) == "expose_asset") != true { return 11; }
+    let branch_2 = media_rights_step([2, 0, 0], "clock", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && media_rights_command(branch_2) == "withdraw_asset") != true { return 12; }
+    let branch_3 = media_rights_step([2, 0, 0], "extend", 1.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && media_rights_command(branch_3) == "extend_license") != true { return 13; }
+    let branch_4 = media_rights_step([3, 0, 0], "license", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && media_rights_command(branch_4) == "record_expiry") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn media_rights_check_name(code: i64) -> str {
+    if code == 1 { return "license 50.0: record_expiry"; }
+    if code == 2 { return "publish 50.0: reject"; }
+    if code == 3 { return "publish 49.0: expose_asset"; }
+    if code == 4 { return "clock 50.0: withdraw_asset"; }
+    if code == 5 { return "license 60.0: record_expiry"; }
+    if code == 6 { return "len(media_rights_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "media_rights_command(media_rights_step(media_rights_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(media_rights_replay(args_new(), [1]))"; }
+    if code == 9 { return "media_rights_command(media_rights_replay(events, [50, 49, 50, 60]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && media_rights_command(branch_0) == \"record_expiry\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && media_rights_command(branch_1) == \"expose_asset\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && media_rights_command(branch_2) == \"withdraw_asset\""; }
+    if code == 13 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && media_rights_command(branch_3) == \"extend_license\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && media_rights_command(branch_4) == \"record_expiry\""; }
+    ""
+}
