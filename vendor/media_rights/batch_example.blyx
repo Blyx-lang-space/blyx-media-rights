@@ -1,0 +1,13 @@
+use std::cli;
+use media_rights;
+use batch;
+
+fn main() {
+    let first = media_rights_replay_chunk(media_rights_start(), args_push(args_push(args_new(), "license"), "unrecognized"), [50.0, 0]);
+    let checkpoint = media_rights_resume(first);
+    let tail = media_rights_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "publish"), "clock"), "license"), [49.0, 50.0, 60.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(media_rights_command(checkpoint));
+    println!(media_rights_command(media_rights_resume(tail)));
+}
