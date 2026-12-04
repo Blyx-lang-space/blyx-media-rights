@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use media_rights;
+
+fn main() {
+    let initial = media_rights_cursor();
+    let first = media_rights_replay_window(initial, 0, args_push(args_new(), "license"), [50.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "license"), "publish"), "clock"), "license");
+    let values = [50.0, 49.0, 50.0, 60.0];
+    let finished = media_rights_replay_window(first, 0, remaining, values);
+    let repeated = media_rights_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(media_rights_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
